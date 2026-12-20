@@ -1,0 +1,9 @@
+class Solution:
+    def getSum(self, a: int, b: int) -> int:
+        mask = 0xFFFFFFFF                      # keep numbers to 32 bits
+        max_int = 0x7FFFFFFF                   # largest positive 32-bit value
+
+        while b != 0:
+            a, b = (a ^ b) & mask, ((a & b) << 1) & mask
+
+        return a if a <= max_int else ~(a ^ mask)
